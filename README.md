@@ -73,9 +73,6 @@ The repair process is performed in two stages:
 
 The repaired schedule is written to `output/repaired-solution.json`.
 
-> Do not run `model.py` after changing constraints before running `repair.py`
-> if you need to preserve the original schedule as the repair baseline.
-> `model.py` replaces `output/solution.json` with a new schedule.
 
 ## Verify a repaired timetable
 
