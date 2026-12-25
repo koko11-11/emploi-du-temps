@@ -123,11 +123,6 @@ Each entry in `output/solution.json` or
 - `creneau`: zero-based time-slot index.
 - `salle`: assigned room ID.
 
-The HTML template is located at `templates/timetable.html`. If
-`generate_html.py` is restored or added, it can generate a standalone page
-from a solution JSON file. The repository currently includes the template and
-the existing repaired timetable output.
-
 ## Technologies
 
 - Python

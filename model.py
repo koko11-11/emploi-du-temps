@@ -423,13 +423,10 @@ def main():
 
     if status in (cp_model.OPTIMAL, cp_model.FEASIBLE):
         save_solution(data, solver, x)
-        from generate_html import generate_html
-        html_path = generate_html()
 
         print("Solution found!")
         print("Objective cost:", solver.ObjectiveValue())
         print("Saved to:", OUTPUT_FILE)
-        print("HTML timetable saved to:", html_path)
     else:
         print("No feasible solution found.")
         print("Solver status:", solver.StatusName(status))

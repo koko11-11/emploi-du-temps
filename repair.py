@@ -57,22 +57,12 @@ def main():
         x,
         filename=REPAIRED_FILE
     )
-    from generate_html import generate_html
-    html_path = generate_html(
-        solution_file=REPAIRED_FILE,
-        output_file=os.path.join(
-            PROJECT_DIR,
-            "output",
-            "repaired-timetable.html",
-        ),
-    )
 
     print("Repair completed!")
     print("Moved sessions:", best_moved)
     print("Total sessions:", len(repaired))
     print("Preference cost:", solver.ObjectiveValue())
     print("Saved to:", REPAIRED_FILE)
-    print("HTML timetable saved to:", html_path)
 
 
 if __name__ == "__main__":
