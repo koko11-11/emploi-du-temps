@@ -45,11 +45,6 @@ Install the dependency:
 python -m pip install ortools
 ```
 
-Run all commands from the project directory:
-
-```powershell
-cd C:\Users\Kholoud\OneDrive\Desktop\timetable-planner
-```
 
 ## Generate a timetable
 
