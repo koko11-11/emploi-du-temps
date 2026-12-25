@@ -1,0 +1,122 @@
+[
+    {
+        "seance": "MAE-CM",
+        "jour": "lun",
+        "creneau": 3,
+        "salle": "AMPHI-1"
+    },
+    {
+        "seance": "MAE-TD-G1",
+        "jour": "mer",
+        "creneau": 0,
+        "salle": "TD-1"
+    },
+    {
+        "seance": "MAE-TD-G2",
+        "jour": "mar",
+        "creneau": 3,
+        "salle": "TD-1"
+    },
+    {
+        "seance": "MAE-TP-G1",
+        "jour": "jeu",
+        "creneau": 3,
+        "salle": "LAB-1"
+    },
+    {
+        "seance": "MAE-TP-G2",
+        "jour": "dim",
+        "creneau": 1,
+        "salle": "LAB-2"
+    },
+    {
+        "seance": "IAG-CM",
+        "jour": "jeu",
+        "creneau": 4,
+        "salle": "AMPHI-1"
+    },
+    {
+        "seance": "MR-CM",
+        "jour": "jeu",
+        "creneau": 2,
+        "salle": "AMPHI-1"
+    },
+    {
+        "seance": "IOT2-CM",
+        "jour": "mar",
+        "creneau": 4,
+        "salle": "AMPHI-1"
+    },
+    {
+        "seance": "AR-CM",
+        "jour": "mer",
+        "creneau": 1,
+        "salle": "AMPHI-1"
+    },
+    {
+        "seance": "PPC-CM",
+        "jour": "lun",
+        "creneau": 4,
+        "salle": "AMPHI-1"
+    },
+    {
+        "seance": "PPC-TP-G1",
+        "jour": "mar",
+        "creneau": 2,
+        "salle": "LAB-1"
+    },
+    {
+        "seance": "PPC-TP-G2",
+        "jour": "dim",
+        "creneau": 2,
+        "salle": "LAB-2"
+    },
+    {
+        "seance": "RF-CM",
+        "jour": "dim",
+        "creneau": 0,
+        "salle": "AMPHI-1"
+    },
+    {
+        "seance": "RF-TP-G1",
+        "jour": "lun",
+        "creneau": 2,
+        "salle": "LAB-2"
+    },
+    {
+        "seance": "RF-TP-G2",
+        "jour": "mer",
+        "creneau": 0,
+        "salle": "LAB-1"
+    },
+    {
+        "seance": "NLP-CM",
+        "jour": "mer",
+        "creneau": 2,
+        "salle": "AMPHI-1"
+    },
+    {
+        "seance": "NLP-TD-G1",
+        "jour": "dim",
+        "creneau": 1,
+        "salle": "TD-1"
+    },
+    {
+        "seance": "NLP-TD-G2",
+        "jour": "jeu",
+        "creneau": 3,
+        "salle": "TD-1"
+    },
+    {
+        "seance": "NLP-TP-G1",
+        "jour": "mar",
+        "creneau": 3,
+        "salle": "LAB-2"
+    },
+    {
+        "seance": "NLP-TP-G2",
+        "jour": "lun",
+        "creneau": 2,
+        "salle": "LAB-1"
+    }
+]
