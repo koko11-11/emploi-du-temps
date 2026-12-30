@@ -1,4 +1,5 @@
 [
+    
     {
         "seance": "MAE-CM",
         "jour": "dim",
@@ -119,4 +120,5 @@
         "creneau": 3,
         "salle": "LAB-1"
     }
+    
 ]
