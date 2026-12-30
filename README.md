@@ -123,9 +123,3 @@ Each entry in `output/solution.json` or
 - `creneau`: zero-based time-slot index.
 - `salle`: assigned room ID.
 
-## Technologies
-
-- Python
-- Google OR-Tools CP-SAT
-- JSON
-- HTML, CSS, and JavaScript
