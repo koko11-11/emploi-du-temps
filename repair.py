@@ -1,4 +1,3 @@
-
 import json
 import os
 from ortools.sat.python import cp_model
