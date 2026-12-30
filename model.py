@@ -104,11 +104,6 @@ def build_model(data, original=None):
                 for r in range(len(rooms))
             ) == 1
         )
-
-    # 1. Chaque séance reçoit un créneau et une salle
-    # Déjà assuré par la contrainte d'affectation exactement une fois.
-
-    # 2. Une salle accueille au plus une séance par créneau
     for d in range(len(days)):
         for t in range(slots_count):
             for r in range(len(rooms)):
@@ -119,7 +114,6 @@ def build_model(data, original=None):
                     ) <= 1
                 )
 
-    # 3. Un enseignant ne peut pas avoir deux séances simultanées
     for d in range(len(days)):
         for t in range(slots_count):
             for teacher in data["enseignants"]:
@@ -137,9 +131,6 @@ def build_model(data, original=None):
                         for r in range(len(rooms))
                     ) <= 1
                 )
-
-    # 3. Un groupe, y compris les sous-groupes d'une promotion,
-    # ne peut pas avoir deux séances simultanées
     all_groups = set()
     for members in attendance.values():
         all_groups.update(members)
@@ -160,7 +151,6 @@ def build_model(data, original=None):
                     ) <= 1
                 )
 
-    # 4. Type et capacité des salles
     room_type_map = {
         "CM": "amphi",
         "cours": "amphi",
@@ -190,7 +180,6 @@ def build_model(data, original=None):
                     for t in range(slots_count):
                         model.Add(x[sid, d, t, r] == 0)
 
-    # 5. Indisponibilités des enseignants
     for s in sessions:
         teacher = get_teacher(data, s["enseignant"])
 
@@ -201,7 +190,6 @@ def build_model(data, original=None):
                 for r in range(len(rooms)):
                     model.Add(x[s["id"], d, t, r] == 0)
 
-    # 6. Précédences dans la semaine
     for before, after in get_precedences(data):
         if before not in session_by_id or after not in session_by_id:
             raise ValueError(
@@ -224,7 +212,6 @@ def build_model(data, original=None):
 
         model.Add(before_time < after_time)
 
-    # Variables indiquant si une séance est placée un jour donné
     session_day = {}
 
     for s in sessions:
@@ -242,13 +229,11 @@ def build_model(data, original=None):
             model.Add(daily_sum == var)
             session_day[sid, d] = var
 
-    # Niveau 2 : fonction de coût
     hole_vars = []
     last_slot_vars = []
     excess_vars = []
     same_module_vars = []
 
-    # Préférences : éviter le dernier créneau
     for s in sessions:
         teacher = get_teacher(data, s["enseignant"])
 
@@ -264,7 +249,6 @@ def build_model(data, original=None):
                 for r in range(len(rooms))
             )
 
-    # Trous et plus de trois séances par jour
     for gid in all_groups:
         group_sessions = [
             s for s in sessions
@@ -286,7 +270,6 @@ def build_model(data, original=None):
                 model.Add(current == occ)
                 occupied.append(occ)
 
-            # Un trou = créneau vide avec une séance avant et après
             for t in range(1, slots_count - 1):
                 before = model.NewBoolVar(f"before_{gid}_{d}_{t}")
                 after = model.NewBoolVar(f"after_{gid}_{d}_{t}")
@@ -311,7 +294,6 @@ def build_model(data, original=None):
 
                 hole_vars.append(hole)
 
-            # Pénalité pour chaque séance au-delà de trois
             count = sum(
                 session_day[s["id"], d]
                 for s in group_sessions
@@ -324,7 +306,6 @@ def build_model(data, original=None):
             model.AddMaxEquality(excess, [count - 3, 0])
             excess_vars.append(excess)
 
-    # Deux séances du même module le même jour pour un groupe
     for s1, s2 in combinations(sessions, 2):
         common_groups = attendance[s1["id"]] & attendance[s2["id"]]
 
@@ -354,7 +335,6 @@ def build_model(data, original=None):
         + WEIGHTS["same_module"] * sum(same_module_vars)
     )
 
-    # Niveau 3 : variable indiquant si une séance a changé
     moved_vars = []
 
     if original is not None:
