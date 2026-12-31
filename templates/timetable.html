@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", Tahoma, sans-serif; background: #fff; color: #000; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .page { width: min(1280px, 100%); margin: 0 auto; padding: 48px 32px; }
+    button, select { min-height: 40px; border: 1px solid #000; border-radius: 0; background: #fff; color: #000; font: inherit; }
+    button { cursor: pointer; padding: 0 18px; }
+    .summary { color: #555; }
+    button:focus-visible, select:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+    .controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 28px; padding: 24px 0; }
+    .mode-switch { display: flex; gap: 20px; }
+    .mode-switch button { border: 0; border-bottom: 2px solid transparent; padding: 0 2px; color: #666; }
+    .mode-switch button[aria-pressed="true"] { border-bottom-color: #000; color: #000; font-weight: 700; }
+    .selector { display: flex; align-items: center; gap: 10px; }
+    select { min-width: 190px; padding: 0 10px; }
+    .summary { margin: 0; margin-inline-start: auto; font-size: .9rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; min-width: 800px; border-collapse: collapse; table-layout: fixed; }
+    th, td { padding: 12px; border-bottom: 1px solid #ccc; vertical-align: top; }
+    thead th { border-top: 1px solid #000; border-bottom: 1px solid #000; }
+    thead th:first-child, tbody th { width: 100px; text-align: start; }
+    tbody th { font-weight: 400; color: #555; }
+    td { height: 100px; text-align: center; }
+    tbody tr:last-child > * { border-bottom-color: #000; }
+    .lesson + .lesson { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #999; }
+    .lesson { overflow-wrap: anywhere; }
+    .lesson-title { margin: 0 0 4px; font-size: 1.1rem; font-weight: 700; }
+    .lesson-detail { margin: 2px 0 0; color: #555; font-size: .8rem; }
+    .empty { color: #bbb; }
+    @media (max-width: 650px) {
+      .page { padding: 24px 14px; }
+      .controls { gap: 16px; }
+      .summary { margin-inline-start: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="controls" aria-label="Timetable display options">
+      <div class="mode-switch" role="group" aria-label="Timetable display method">
+        <button type="button" data-mode="group" aria-pressed="true">By group</button>
+        <button type="button" data-mode="teacher" aria-pressed="false">By teacher</button>
+      </div>
+      <div class="selector">
+        <label id="selector-label" for="entity-select">Group</label>
+        <select id="entity-select"></select>
+      </div>
+      <p class="summary" id="summary" aria-live="polite"></p>
+    </section>
+    <section class="table-wrap" id="schedule-container" aria-live="polite"></section>
+  </main>
+  <script id="schedule-data" type="application/json">__TIMETABLE_DATA__</script>
+  <script>
+    "use strict";
+    const data = JSON.parse(document.getElementById("schedule-data").textContent);
+    const dayNames = { dim: "Sunday", lun: "Monday", mar: "Tuesday", mer: "Wednesday", jeu: "Thursday" };
+    const sessionTypes = { cours: "Lecture", CM: "Lecture", TD: "Tutorial", TP: "Practical" };
+    const selector = document.getElementById("entity-select");
+    const selectorLabel = document.getElementById("selector-label");
+    const summary = document.getElementById("summary");
+    const container = document.getElementById("schedule-container");
+    let mode = "group";
+
+    function addText(parent, tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = text;
+      parent.appendChild(element);
+      return element;
+    }
+    function isDescendantOf(groupId, ancestorId) {
+      let current = data.groups.find((group) => group.id === groupId);
+      while (current && current.parent) {
+        if (current.parent === ancestorId) return true;
+        current = data.groups.find((group) => group.id === current.parent);
+      }
+      return false;
+    }
+    function sessionsForSelection() {
+      const selectedId = selector.value;
+      if (mode === "teacher") return data.sessions.filter((s) => s.teacher === selectedId);
+      return data.sessions.filter((s) =>
+        s.groups.some((id) => id === selectedId || isDescendantOf(selectedId, id)));
+    }
+    function render() {
+      const sessions = sessionsForSelection();
+      const byDayAndSlot = new Map();
+      for (const session of sessions) {
+        const key = `${session.day}:${session.slot}`;
+        if (!byDayAndSlot.has(key)) byDayAndSlot.set(key, []);
+        byDayAndSlot.get(key).push(session);
+      }
+      const table = document.createElement("table");
+      const head = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      addText(headRow, "th", "", "Period");
+      for (const day of data.days) addText(headRow, "th", "", dayNames[day] || day);
+      head.appendChild(headRow);
+      table.appendChild(head);
+      const body = document.createElement("tbody");
+      for (let slot = 0; slot < data.slotsPerDay; slot += 1) {
+        const row = document.createElement("tr");
+        addText(row, "th", "", `Period ${slot + 1}`);
+        for (const day of data.days) {
+          const cell = document.createElement("td");
+          const cellSessions = byDayAndSlot.get(`${day}:${slot}`) || [];
+          if (cellSessions.length === 0) addText(cell, "span", "empty", "—");
+          for (const session of cellSessions) {
+            const card = document.createElement("article");
+            card.className = "lesson";
+            addText(card, "p", "lesson-title", session.module);
+            addText(card, "p", "lesson-detail", `${session.id} · ${sessionTypes[session.type] || session.type}`);
+            addText(card, "p", "lesson-detail", mode === "group"
+              ? `Teacher: ${session.teacher}`
+              : `Groups: ${session.groups.join(", ")}`);
+            addText(card, "p", "lesson-detail", `Room: ${session.room}`);
+            cell.appendChild(card);
+          }
+          row.appendChild(cell);
+        }
+        body.appendChild(row);
+      }
+      table.appendChild(body);
+      container.replaceChildren(table);
+      summary.textContent = `Sessions displayed: ${sessions.length}`;
+    }
+    function setMode(nextMode) {
+      mode = nextMode;
+      const choices = mode === "group" ? data.groups : data.teachers;
+      const previousValue = selector.value;
+      selectorLabel.textContent = mode === "group" ? "Group" : "Teacher";
+      selector.replaceChildren();
+      for (const choice of choices) {
+        const option = document.createElement("option");
+        option.value = choice.id;
+        option.textContent = choice.id;
+        selector.appendChild(option);
+      }
+      if (choices.some((c) => c.id === previousValue)) selector.value = previousValue;
+      document.querySelectorAll("[data-mode]").forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+      render();
+    }
+    document.querySelectorAll("[data-mode]").forEach((b) =>
+      b.addEventListener("click", () => setMode(b.dataset.mode)));
+    selector.addEventListener("change", render);
+    setMode(mode);
+  </script>
+</body>
+</html>

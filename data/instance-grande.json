@@ -1,0 +1,1296 @@
+{
+  "jours": [
+    "dim",
+    "lun",
+    "mar",
+    "mer",
+    "jeu"
+  ],
+  "creneaux_par_jour": 5,
+  "salles": [
+    {
+      "id": "AMPHI-1",
+      "type": "amphi",
+      "capacite": 150
+    },
+    {
+      "id": "AMPHI-2",
+      "type": "amphi",
+      "capacite": 150
+    },
+    {
+      "id": "TD-1",
+      "type": "salle_td",
+      "capacite": 40
+    },
+    {
+      "id": "TD-2",
+      "type": "salle_td",
+      "capacite": 40
+    },
+    {
+      "id": "TD-3",
+      "type": "salle_td",
+      "capacite": 40
+    },
+    {
+      "id": "LAB-1",
+      "type": "laboratoire",
+      "capacite": 24
+    },
+    {
+      "id": "LAB-2",
+      "type": "laboratoire",
+      "capacite": 24
+    },
+    {
+      "id": "LAB-3",
+      "type": "laboratoire",
+      "capacite": 24
+    }
+  ],
+  "groupes": [
+    {
+      "id": "P1",
+      "effectif": 48,
+      "parent": null
+    },
+    {
+      "id": "P1-G1",
+      "effectif": 24,
+      "parent": "P1"
+    },
+    {
+      "id": "P1-G2",
+      "effectif": 24,
+      "parent": "P1"
+    },
+    {
+      "id": "P2",
+      "effectif": 48,
+      "parent": null
+    },
+    {
+      "id": "P2-G1",
+      "effectif": 24,
+      "parent": "P2"
+    },
+    {
+      "id": "P2-G2",
+      "effectif": 24,
+      "parent": "P2"
+    },
+    {
+      "id": "P3",
+      "effectif": 48,
+      "parent": null
+    },
+    {
+      "id": "P3-G1",
+      "effectif": 24,
+      "parent": "P3"
+    },
+    {
+      "id": "P3-G2",
+      "effectif": 24,
+      "parent": "P3"
+    },
+    {
+      "id": "P4",
+      "effectif": 48,
+      "parent": null
+    },
+    {
+      "id": "P4-G1",
+      "effectif": 24,
+      "parent": "P4"
+    },
+    {
+      "id": "P4-G2",
+      "effectif": 24,
+      "parent": "P4"
+    }
+  ],
+  "enseignants": [
+    {
+      "id": "ENS01",
+      "indisponibilites": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": true
+      }
+    },
+    {
+      "id": "ENS02",
+      "indisponibilites": [
+        [
+          4,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": false
+      }
+    },
+    {
+      "id": "ENS03",
+      "indisponibilites": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": false
+      }
+    },
+    {
+      "id": "ENS04",
+      "indisponibilites": [
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": true
+      }
+    },
+    {
+      "id": "ENS05",
+      "indisponibilites": [
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": false
+      }
+    },
+    {
+      "id": "ENS06",
+      "indisponibilites": [
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": false
+      }
+    },
+    {
+      "id": "ENS07",
+      "indisponibilites": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": true
+      }
+    },
+    {
+      "id": "ENS08",
+      "indisponibilites": [
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": false
+      }
+    },
+    {
+      "id": "ENS09",
+      "indisponibilites": [
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": false
+      }
+    },
+    {
+      "id": "ENS10",
+      "indisponibilites": [
+        [
+          4,
+          0
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": true
+      }
+    },
+    {
+      "id": "ENS11",
+      "indisponibilites": [
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": false
+      }
+    },
+    {
+      "id": "ENS12",
+      "indisponibilites": [
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": false
+      }
+    },
+    {
+      "id": "ENS13",
+      "indisponibilites": [
+        [
+          4,
+          4
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": true
+      }
+    },
+    {
+      "id": "ENS14",
+      "indisponibilites": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "preferences": {
+        "eviter_dernier_creneau": false
+      }
+    }
+  ],
+  "seances": [
+    {
+      "id": "P1-M1-CM",
+      "module": "P1-M1",
+      "type": "CM",
+      "groupes": [
+        "P1"
+      ],
+      "enseignant": "ENS04",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P1-M1-TP-G1",
+      "module": "P1-M1",
+      "type": "TP",
+      "groupes": [
+        "P1-G1"
+      ],
+      "enseignant": "ENS04",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P1-M1-TP-G2",
+      "module": "P1-M1",
+      "type": "TP",
+      "groupes": [
+        "P1-G2"
+      ],
+      "enseignant": "ENS04",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P1-M2-CM",
+      "module": "P1-M2",
+      "type": "CM",
+      "groupes": [
+        "P1"
+      ],
+      "enseignant": "ENS05",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P1-M2-TP-G1",
+      "module": "P1-M2",
+      "type": "TP",
+      "groupes": [
+        "P1-G1"
+      ],
+      "enseignant": "ENS05",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P1-M2-TP-G2",
+      "module": "P1-M2",
+      "type": "TP",
+      "groupes": [
+        "P1-G2"
+      ],
+      "enseignant": "ENS05",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P1-M3-CM",
+      "module": "P1-M3",
+      "type": "CM",
+      "groupes": [
+        "P1"
+      ],
+      "enseignant": "ENS08",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P1-M3-TP-G1",
+      "module": "P1-M3",
+      "type": "TP",
+      "groupes": [
+        "P1-G1"
+      ],
+      "enseignant": "ENS08",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P1-M3-TP-G2",
+      "module": "P1-M3",
+      "type": "TP",
+      "groupes": [
+        "P1-G2"
+      ],
+      "enseignant": "ENS08",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P1-M4-CM",
+      "module": "P1-M4",
+      "type": "CM",
+      "groupes": [
+        "P1"
+      ],
+      "enseignant": "ENS03",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P1-M4-TP-G1",
+      "module": "P1-M4",
+      "type": "TP",
+      "groupes": [
+        "P1-G1"
+      ],
+      "enseignant": "ENS03",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P1-M4-TP-G2",
+      "module": "P1-M4",
+      "type": "TP",
+      "groupes": [
+        "P1-G2"
+      ],
+      "enseignant": "ENS03",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P1-M4-TD-G1",
+      "module": "P1-M4",
+      "type": "TD",
+      "groupes": [
+        "P1-G1"
+      ],
+      "enseignant": "ENS03",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P1-M4-TD-G2",
+      "module": "P1-M4",
+      "type": "TD",
+      "groupes": [
+        "P1-G2"
+      ],
+      "enseignant": "ENS03",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P1-M5-CM",
+      "module": "P1-M5",
+      "type": "CM",
+      "groupes": [
+        "P1"
+      ],
+      "enseignant": "ENS11",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P1-M5-TD-G1",
+      "module": "P1-M5",
+      "type": "TD",
+      "groupes": [
+        "P1-G1"
+      ],
+      "enseignant": "ENS11",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P1-M5-TD-G2",
+      "module": "P1-M5",
+      "type": "TD",
+      "groupes": [
+        "P1-G2"
+      ],
+      "enseignant": "ENS11",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P1-M6-CM",
+      "module": "P1-M6",
+      "type": "CM",
+      "groupes": [
+        "P1"
+      ],
+      "enseignant": "ENS02",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P1-M6-TD-G1",
+      "module": "P1-M6",
+      "type": "TD",
+      "groupes": [
+        "P1-G1"
+      ],
+      "enseignant": "ENS02",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P1-M6-TD-G2",
+      "module": "P1-M6",
+      "type": "TD",
+      "groupes": [
+        "P1-G2"
+      ],
+      "enseignant": "ENS02",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P2-M1-CM",
+      "module": "P2-M1",
+      "type": "CM",
+      "groupes": [
+        "P2"
+      ],
+      "enseignant": "ENS13",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P2-M1-TP-G1",
+      "module": "P2-M1",
+      "type": "TP",
+      "groupes": [
+        "P2-G1"
+      ],
+      "enseignant": "ENS13",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P2-M1-TP-G2",
+      "module": "P2-M1",
+      "type": "TP",
+      "groupes": [
+        "P2-G2"
+      ],
+      "enseignant": "ENS13",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P2-M2-CM",
+      "module": "P2-M2",
+      "type": "CM",
+      "groupes": [
+        "P2"
+      ],
+      "enseignant": "ENS06",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P2-M2-TP-G1",
+      "module": "P2-M2",
+      "type": "TP",
+      "groupes": [
+        "P2-G1"
+      ],
+      "enseignant": "ENS06",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P2-M2-TP-G2",
+      "module": "P2-M2",
+      "type": "TP",
+      "groupes": [
+        "P2-G2"
+      ],
+      "enseignant": "ENS06",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P2-M3-CM",
+      "module": "P2-M3",
+      "type": "CM",
+      "groupes": [
+        "P2"
+      ],
+      "enseignant": "ENS14",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P2-M3-TP-G1",
+      "module": "P2-M3",
+      "type": "TP",
+      "groupes": [
+        "P2-G1"
+      ],
+      "enseignant": "ENS14",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P2-M3-TP-G2",
+      "module": "P2-M3",
+      "type": "TP",
+      "groupes": [
+        "P2-G2"
+      ],
+      "enseignant": "ENS14",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P2-M4-CM",
+      "module": "P2-M4",
+      "type": "CM",
+      "groupes": [
+        "P2"
+      ],
+      "enseignant": "ENS12",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P2-M4-TP-G1",
+      "module": "P2-M4",
+      "type": "TP",
+      "groupes": [
+        "P2-G1"
+      ],
+      "enseignant": "ENS12",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P2-M4-TP-G2",
+      "module": "P2-M4",
+      "type": "TP",
+      "groupes": [
+        "P2-G2"
+      ],
+      "enseignant": "ENS12",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P2-M4-TD-G1",
+      "module": "P2-M4",
+      "type": "TD",
+      "groupes": [
+        "P2-G1"
+      ],
+      "enseignant": "ENS12",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P2-M4-TD-G2",
+      "module": "P2-M4",
+      "type": "TD",
+      "groupes": [
+        "P2-G2"
+      ],
+      "enseignant": "ENS12",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P2-M5-CM",
+      "module": "P2-M5",
+      "type": "CM",
+      "groupes": [
+        "P2"
+      ],
+      "enseignant": "ENS07",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P2-M5-TD-G1",
+      "module": "P2-M5",
+      "type": "TD",
+      "groupes": [
+        "P2-G1"
+      ],
+      "enseignant": "ENS07",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P2-M5-TD-G2",
+      "module": "P2-M5",
+      "type": "TD",
+      "groupes": [
+        "P2-G2"
+      ],
+      "enseignant": "ENS07",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P2-M6-CM",
+      "module": "P2-M6",
+      "type": "CM",
+      "groupes": [
+        "P2"
+      ],
+      "enseignant": "ENS09",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P2-M6-TD-G1",
+      "module": "P2-M6",
+      "type": "TD",
+      "groupes": [
+        "P2-G1"
+      ],
+      "enseignant": "ENS09",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P2-M6-TD-G2",
+      "module": "P2-M6",
+      "type": "TD",
+      "groupes": [
+        "P2-G2"
+      ],
+      "enseignant": "ENS09",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P3-M1-CM",
+      "module": "P3-M1",
+      "type": "CM",
+      "groupes": [
+        "P3"
+      ],
+      "enseignant": "ENS01",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P3-M1-TP-G1",
+      "module": "P3-M1",
+      "type": "TP",
+      "groupes": [
+        "P3-G1"
+      ],
+      "enseignant": "ENS01",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P3-M1-TP-G2",
+      "module": "P3-M1",
+      "type": "TP",
+      "groupes": [
+        "P3-G2"
+      ],
+      "enseignant": "ENS01",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P3-M2-CM",
+      "module": "P3-M2",
+      "type": "CM",
+      "groupes": [
+        "P3"
+      ],
+      "enseignant": "ENS10",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P3-M2-TP-G1",
+      "module": "P3-M2",
+      "type": "TP",
+      "groupes": [
+        "P3-G1"
+      ],
+      "enseignant": "ENS10",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P3-M2-TP-G2",
+      "module": "P3-M2",
+      "type": "TP",
+      "groupes": [
+        "P3-G2"
+      ],
+      "enseignant": "ENS10",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P3-M3-CM",
+      "module": "P3-M3",
+      "type": "CM",
+      "groupes": [
+        "P3"
+      ],
+      "enseignant": "ENS06",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P3-M3-TP-G1",
+      "module": "P3-M3",
+      "type": "TP",
+      "groupes": [
+        "P3-G1"
+      ],
+      "enseignant": "ENS06",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P3-M3-TP-G2",
+      "module": "P3-M3",
+      "type": "TP",
+      "groupes": [
+        "P3-G2"
+      ],
+      "enseignant": "ENS06",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P3-M4-CM",
+      "module": "P3-M4",
+      "type": "CM",
+      "groupes": [
+        "P3"
+      ],
+      "enseignant": "ENS03",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P3-M4-TP-G1",
+      "module": "P3-M4",
+      "type": "TP",
+      "groupes": [
+        "P3-G1"
+      ],
+      "enseignant": "ENS03",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P3-M4-TP-G2",
+      "module": "P3-M4",
+      "type": "TP",
+      "groupes": [
+        "P3-G2"
+      ],
+      "enseignant": "ENS03",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P3-M4-TD-G1",
+      "module": "P3-M4",
+      "type": "TD",
+      "groupes": [
+        "P3-G1"
+      ],
+      "enseignant": "ENS03",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P3-M4-TD-G2",
+      "module": "P3-M4",
+      "type": "TD",
+      "groupes": [
+        "P3-G2"
+      ],
+      "enseignant": "ENS03",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P3-M5-CM",
+      "module": "P3-M5",
+      "type": "CM",
+      "groupes": [
+        "P3"
+      ],
+      "enseignant": "ENS10",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P3-M5-TD-G1",
+      "module": "P3-M5",
+      "type": "TD",
+      "groupes": [
+        "P3-G1"
+      ],
+      "enseignant": "ENS10",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P3-M5-TD-G2",
+      "module": "P3-M5",
+      "type": "TD",
+      "groupes": [
+        "P3-G2"
+      ],
+      "enseignant": "ENS10",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P3-M6-CM",
+      "module": "P3-M6",
+      "type": "CM",
+      "groupes": [
+        "P3"
+      ],
+      "enseignant": "ENS09",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P3-M6-TD-G1",
+      "module": "P3-M6",
+      "type": "TD",
+      "groupes": [
+        "P3-G1"
+      ],
+      "enseignant": "ENS09",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P3-M6-TD-G2",
+      "module": "P3-M6",
+      "type": "TD",
+      "groupes": [
+        "P3-G2"
+      ],
+      "enseignant": "ENS09",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P4-M1-CM",
+      "module": "P4-M1",
+      "type": "CM",
+      "groupes": [
+        "P4"
+      ],
+      "enseignant": "ENS13",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P4-M1-TP-G1",
+      "module": "P4-M1",
+      "type": "TP",
+      "groupes": [
+        "P4-G1"
+      ],
+      "enseignant": "ENS13",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P4-M1-TP-G2",
+      "module": "P4-M1",
+      "type": "TP",
+      "groupes": [
+        "P4-G2"
+      ],
+      "enseignant": "ENS13",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P4-M2-CM",
+      "module": "P4-M2",
+      "type": "CM",
+      "groupes": [
+        "P4"
+      ],
+      "enseignant": "ENS02",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P4-M2-TP-G1",
+      "module": "P4-M2",
+      "type": "TP",
+      "groupes": [
+        "P4-G1"
+      ],
+      "enseignant": "ENS02",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P4-M2-TP-G2",
+      "module": "P4-M2",
+      "type": "TP",
+      "groupes": [
+        "P4-G2"
+      ],
+      "enseignant": "ENS02",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P4-M3-CM",
+      "module": "P4-M3",
+      "type": "CM",
+      "groupes": [
+        "P4"
+      ],
+      "enseignant": "ENS11",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P4-M3-TP-G1",
+      "module": "P4-M3",
+      "type": "TP",
+      "groupes": [
+        "P4-G1"
+      ],
+      "enseignant": "ENS11",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P4-M3-TP-G2",
+      "module": "P4-M3",
+      "type": "TP",
+      "groupes": [
+        "P4-G2"
+      ],
+      "enseignant": "ENS11",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P4-M4-CM",
+      "module": "P4-M4",
+      "type": "CM",
+      "groupes": [
+        "P4"
+      ],
+      "enseignant": "ENS08",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P4-M4-TP-G1",
+      "module": "P4-M4",
+      "type": "TP",
+      "groupes": [
+        "P4-G1"
+      ],
+      "enseignant": "ENS08",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P4-M4-TP-G2",
+      "module": "P4-M4",
+      "type": "TP",
+      "groupes": [
+        "P4-G2"
+      ],
+      "enseignant": "ENS08",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "P4-M4-TD-G1",
+      "module": "P4-M4",
+      "type": "TD",
+      "groupes": [
+        "P4-G1"
+      ],
+      "enseignant": "ENS08",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P4-M4-TD-G2",
+      "module": "P4-M4",
+      "type": "TD",
+      "groupes": [
+        "P4-G2"
+      ],
+      "enseignant": "ENS08",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P4-M5-CM",
+      "module": "P4-M5",
+      "type": "CM",
+      "groupes": [
+        "P4"
+      ],
+      "enseignant": "ENS12",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P4-M5-TD-G1",
+      "module": "P4-M5",
+      "type": "TD",
+      "groupes": [
+        "P4-G1"
+      ],
+      "enseignant": "ENS12",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P4-M5-TD-G2",
+      "module": "P4-M5",
+      "type": "TD",
+      "groupes": [
+        "P4-G2"
+      ],
+      "enseignant": "ENS12",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P4-M6-CM",
+      "module": "P4-M6",
+      "type": "CM",
+      "groupes": [
+        "P4"
+      ],
+      "enseignant": "ENS14",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "P4-M6-TD-G1",
+      "module": "P4-M6",
+      "type": "TD",
+      "groupes": [
+        "P4-G1"
+      ],
+      "enseignant": "ENS14",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "P4-M6-TD-G2",
+      "module": "P4-M6",
+      "type": "TD",
+      "groupes": [
+        "P4-G2"
+      ],
+      "enseignant": "ENS14",
+      "duree": 1,
+      "type_salle": "salle_td"
+    }
+  ],
+  "precedences": [
+    {
+      "avant": "P1-M1-CM",
+      "apres": "P1-M1-TP-G1"
+    },
+    {
+      "avant": "P2-M1-CM",
+      "apres": "P2-M1-TP-G1"
+    },
+    {
+      "avant": "P3-M1-CM",
+      "apres": "P3-M1-TP-G1"
+    },
+    {
+      "avant": "P4-M1-CM",
+      "apres": "P4-M1-TP-G1"
+    }
+  ]
+}

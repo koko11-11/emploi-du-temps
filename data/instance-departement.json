@@ -1,0 +1,224 @@
+
+{
+  "jours": ["dim", "lun", "mar", "mer", "jeu"],
+  "creneaux_par_jour": 5,
+
+  "salles": [
+    {"id": "AMPHI-1", "type": "amphi", "capacite": 150},
+    {"id": "TD-1", "type": "salle_td", "capacite": 40},
+    {"id": "TD-2", "type": "salle_td", "capacite": 40},
+    {"id": "LAB-1", "type": "laboratoire", "capacite": 24},
+    {"id": "LAB-2", "type": "laboratoire", "capacite": 24}
+  ],
+
+  "groupes": [
+    {"id": "M2-IA", "effectif": 48, "parent": null},
+    {"id": "G1", "effectif": 24, "parent": "M2-IA"},
+    {"id": "G2", "effectif": 24, "parent": "M2-IA"}
+  ],
+
+  "enseignants": [
+    {"id": "DJEDDAOUI", "indisponibilites": [[0, 2], [3, 3]], "preferences": []},
+    {"id": "LARBI", "indisponibilites": [[1, 1]], "preferences": []},
+    {"id": "BENALIA", "indisponibilites": [[2, 3]], "preferences": []},
+    {"id": "ROUINI", "indisponibilites": [[3, 0]], "preferences": []},
+    {"id": "HEMIDI", "indisponibilites": [[4, 2]], "preferences": []},
+    {"id": "MOSTEFAI", "indisponibilites": [[0, 4]], "preferences": []},
+    {"id": "TACHE", "indisponibilites": [[2, 0]], "preferences": []}
+  ],
+
+  "seances": [
+    {
+      "id": "MAE-CM",
+      "module": "MAE",
+      "type": "cours",
+      "groupes": ["M2-IA"],
+      "enseignant": "DJEDDAOUI",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "MAE-TD-G1",
+      "module": "MAE",
+      "type": "TD",
+      "groupes": ["G1"],
+      "enseignant": "DJEDDAOUI",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "MAE-TD-G2",
+      "module": "MAE",
+      "type": "TD",
+      "groupes": ["G2"],
+      "enseignant": "DJEDDAOUI",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "MAE-TP-G1",
+      "module": "MAE",
+      "type": "TP",
+      "groupes": ["G1"],
+      "enseignant": "DJEDDAOUI",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "MAE-TP-G2",
+      "module": "MAE",
+      "type": "TP",
+      "groupes": ["G2"],
+      "enseignant": "DJEDDAOUI",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+
+    {
+      "id": "IAG-CM",
+      "module": "IAG",
+      "type": "cours",
+      "groupes": ["M2-IA"],
+      "enseignant": "LARBI",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "MR-CM",
+      "module": "MR",
+      "type": "cours",
+      "groupes": ["M2-IA"],
+      "enseignant": "DJEDDAOUI",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+
+    {
+      "id": "IOT2-CM",
+      "module": "IOT2",
+      "type": "cours",
+      "groupes": ["M2-IA"],
+      "enseignant": "BENALIA",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+
+    {
+      "id": "AR-CM",
+      "module": "AR",
+      "type": "cours",
+      "groupes": ["M2-IA"],
+      "enseignant": "ROUINI",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "PPC-CM",
+      "module": "PPC",
+      "type": "cours",
+      "groupes": ["M2-IA"],
+      "enseignant": "HEMIDI",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "PPC-TP-G1",
+      "module": "PPC",
+      "type": "TP",
+      "groupes": ["G1"],
+      "enseignant": "HEMIDI",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "PPC-TP-G2",
+      "module": "PPC",
+      "type": "TP",
+      "groupes": ["G2"],
+      "enseignant": "HEMIDI",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+
+    {
+      "id": "RF-CM",
+      "module": "RF",
+      "type": "cours",
+      "groupes": ["M2-IA"],
+      "enseignant": "HEMIDI",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "RF-TP-G1",
+      "module": "RF",
+      "type": "TP",
+      "groupes": ["G1"],
+      "enseignant": "HEMIDI",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "RF-TP-G2",
+      "module": "RF",
+      "type": "TP",
+      "groupes": ["G2"],
+      "enseignant": "HEMIDI",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+
+    {
+      "id": "NLP-CM",
+      "module": "NLP",
+      "type": "cours",
+      "groupes": ["M2-IA"],
+      "enseignant": "MOSTEFAI",
+      "duree": 1,
+      "type_salle": "amphi"
+    },
+    {
+      "id": "NLP-TD-G1",
+      "module": "NLP",
+      "type": "TD",
+      "groupes": ["G1"],
+      "enseignant": "MOSTEFAI",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "NLP-TD-G2",
+      "module": "NLP",
+      "type": "TD",
+      "groupes": ["G2"],
+      "enseignant": "MOSTEFAI",
+      "duree": 1,
+      "type_salle": "salle_td"
+    },
+    {
+      "id": "NLP-TP-G1",
+      "module": "NLP",
+      "type": "TP",
+      "groupes": ["G1"],
+      "enseignant": "TACHE",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    },
+    {
+      "id": "NLP-TP-G2",
+      "module": "NLP",
+      "type": "TP",
+      "groupes": ["G2"],
+      "enseignant": "TACHE",
+      "duree": 1,
+      "type_salle": "laboratoire"
+    }
+  ],
+
+"precedences": [
+    {
+        "avant": "MAE-CM",
+        "apres": "IOT2-CM"
+    }
+]
+}
