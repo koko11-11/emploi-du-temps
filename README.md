@@ -123,3 +123,17 @@ Each entry in `output/solution.json` or
 - `creneau`: zero-based time-slot index.
 - `salle`: assigned room ID.
 
+## HTML and large instance
+
+`model.py` and `repair.py` generate HTML timetables automatically
+(`generate_html.py`).
+
+```powershell
+python generate_instance.py
+python model.py --instance data/instance-grande.json --output-dir output/g
+python repair.py --instance data/instance-grande.json --output-dir output/g
+python verify.py --instance data/instance-grande.json --output-dir output/g
+```
+
+Use `python verify.py --solution output/solution.json` to check the initial
+timetable.
