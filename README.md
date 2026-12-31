@@ -24,13 +24,10 @@ timetable-planner/
 │   └── instance-departement.json
 ├── output/
 │   ├── solution.json
-│   ├── timetable.html
 │   ├── repaired-solution.json
 │   └── repaired-timetable.html
 ├── templates/
 │   └── timetable.html
-├── generate_html.py
-├── generate_instance.py
 ├── model.py
 ├── repair.py
 ├── verify.py
@@ -48,78 +45,44 @@ Install the dependency:
 python -m pip install ortools
 ```
 
-Run all commands from the project directory:
-
-```powershell
-cd D:\informatique\master2\python\timetable-planner
-```
 
 ## Generate a timetable
 
-Run the main solver with the default instance and output directory:
+Run the main solver:
 
 ```powershell
 python model.py
 ```
 
-It reads `data/instance-departement.json` and writes `output/solution.json` and
-`output/timetable.html`. To use another instance and keep its results separate:
-
-```powershell
-python model.py --instance data\instance-grande.json --output-dir output\grande
-```
-
-The supplied generator creates the large instance:
-
-```powershell
-python generate_instance.py
-```
+The command reads `data/instance-departement.json` and writes the generated
+schedule to `output/solution.json`.
 
 ## Repair a timetable
 
 Use the repair workflow after changing constraints such as teacher
-unavailability. Keep the matching `solution.json` in the output directory as
-the baseline:
+unavailability. Keep the existing `output/solution.json` as the baseline:
 
 ```powershell
 python repair.py
 ```
 
-For a separate instance:
-
-```powershell
-python repair.py --instance data\instance-grande.json --output-dir output\grande
-```
-
 The repair process is performed in two stages:
 
 1. Minimize the number of moved sessions.
-2. Optimize scheduling preferences while preserving the best move count found.
+2. Optimize scheduling preferences while preserving that minimum move count.
 
-The repaired schedule and its HTML timetable are written to
-`repaired-solution.json` and `repaired-timetable.html` in the selected output
-directory.
+The repaired schedule is written to `output/repaired-solution.json`.
 
-> Do not run `model.py` after changing constraints before running `repair.py`
-> if you need to preserve the original schedule as the repair baseline.
-> `model.py` replaces `output/solution.json` with a new schedule.
 
 ## Verify a repaired timetable
 
-Run with the default instance and repaired solution:
+Run:
 
 ```powershell
 python verify.py
 ```
 
-To select another instance, output directory, or solution file:
-
-```powershell
-python verify.py --instance data\instance-grande.json --output-dir output\grande
-python verify.py --instance data\instance-grande.json --solution output\grande\solution.json
-```
-
-The verifier checks the selected solution and reports whether:
+The verifier checks `output/repaired-solution.json` and reports whether:
 
 - Every session is scheduled exactly once.
 - Session IDs and rooms are valid.
@@ -136,10 +99,9 @@ The verifier checks the selected solution and reports whether:
 - `creneaux_par_jour`: number of time slots per day.
 - `salles`: room IDs, types, and capacities.
 - `groupes`: groups and subgroups.
-- `enseignants`: teachers, unavailable day/slot pairs, and optional
-  `preferences`, such as `{"eviter_dernier_creneau": true}`.
+- `enseignants`: teachers and their unavailable day/slot pairs.
 - `seances`: sessions, with module, teacher, groups, duration, type, and
-  required room type in `type_salle`.
+  required room type.
 - `precedences`: ordering constraints between sessions.
 
 ## Output format
@@ -161,13 +123,3 @@ Each entry in `output/solution.json` or
 - `creneau`: zero-based time-slot index.
 - `salle`: assigned room ID.
 
-The HTML template at `templates/timetable.html` is used to automatically
-generate a selectable timetable by group and teacher after each successful
-solve or repair.
-
-## Technologies
-
-- Python
-- Google OR-Tools CP-SAT
-- JSON
-- HTML, CSS, and JavaScript
