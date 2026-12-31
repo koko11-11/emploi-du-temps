@@ -116,28 +116,11 @@ for item in solution:
     valid_assignments.append(item)
 
     room = room_by_id[room_id]
-expected_types = {
-    "CM": "amphi",
-    "TD": "salle_td",
-    "TP": "laboratoire"
-}
-
-session_type = session["type"].strip().upper()
-room_type = room["type"].strip().lower()
-
-expected_type = expected_types.get(
-    session_type, session_type.lower()
-)
-
-if room_type != expected_type:
-    errors.append(
-        f"Wrong room type for {sid}: {room_id}"
-    )
+    expected_types = {"CM": "amphi", "COURS": "amphi", "TD": "salle_td", "TP": "laboratoire"}
+    expected_type = expected_types.get(session["type"].strip().upper())
 
     if room["type"] != expected_type:
-        errors.append(
-            f"Wrong room type for {sid}: {room_id}"
-        )
+        errors.append(f"Wrong room type for {sid}: {room_id}")
 
     members = attended_groups(session["groupes"])
 
