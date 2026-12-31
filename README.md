@@ -123,6 +123,14 @@ Each entry in `output/solution.json` or
 - `creneau`: zero-based time-slot index.
 - `salle`: assigned room ID.
 
+## For the large instance, the commands are:
+
+python model.py --instance data/instance-grande.json --output-dir output/g
+
+python repair.py --instance data/instance-grande.json --output-dir output/g
+
+python verify.py --instance data/instance-grande.json --output-dir output/g
+
 ## HTML and large instance
 
 `model.py` and `repair.py` generate HTML timetables automatically
