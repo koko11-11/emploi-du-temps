@@ -137,3 +137,10 @@ python verify.py --instance data/instance-grande.json --output-dir output/g
 
 Use `python verify.py --solution output/solution.json` to check the initial
 timetable.
+
+##  Use of AI and sources
+We used two AI assistants.
+•	Claude (Anthropic) revised it with us. It analysed the code, reported errors .
+•	A second coding assistant, Copilot.
+External source: the Google OR-Tools CP-SAT library.
+
